@@ -93,6 +93,24 @@ documented and the tools are here (`docs/key-recovery-r5.md`); anyone with a cam
 re-derive the key from that read. Distributing the key bytes is a different act than
 describing the method, so the file stays out of Git.
 
+## Limitations
+
+**One AI agent did this work.** The whole repository — the tools, the analysis, the
+camera procedures, the notes — was produced with a single assistant: **GLM 5.4** running
+in the ZCode agent harness.
+
+- Early planning phases used a Gemini-based coding agent (Google Antigravity). Once the
+  work moved to firmware reverse engineering, memory injection and key recovery, that
+  agent stopped being usable for these steps.
+- Claude was not usable for this work either. ChatGPT was not tried.
+- The cause is the task itself. Reverse engineering camera firmware sits in a zone that
+  most commercial assistant policies decline (license restrictions, dual-use concerns).
+  Expect the same friction if you repeat this work with other assistants.
+- Practical consequence: progress ran at the speed of one model and one operator. The
+  heavy lifting that does not depend on an assistant — Ghidra, Unicorn, capstone, the
+  QEMU emulator — is all open and local, and it is where most of the certainty in this
+  repository comes from.
+
 ## Credits
 
 The community projects this research builds on are documented in
